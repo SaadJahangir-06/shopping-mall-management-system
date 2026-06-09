@@ -1,0 +1,102 @@
+from django.shortcuts import render
+from django.shortcuts import redirect
+from django.shortcuts import get_object_or_404
+
+from .models import Product
+from .forms import ProductForm
+
+
+def home(request):
+    return render(request, 'products/home.html')
+
+
+def product_list(request):
+
+    query = request.GET.get('q')
+
+    if query:
+        products = Product.objects.filter(
+            name__icontains=query
+        )
+    else:
+        products = Product.objects.all()
+
+    return render(
+        request,
+        'products/product_list.html',
+        {'products': products}
+    )
+
+
+def add_product(request):
+
+    if request.method == 'POST':
+
+        form = ProductForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+            return redirect('product_list')
+
+    else:
+        form = ProductForm()
+
+    return render(
+        request,
+        'products/add_product.html',
+        {'form': form}
+    )
+
+
+def edit_product(request, id):
+
+    product = get_object_or_404(
+        Product,
+        id=id
+    )
+
+    if request.method == 'POST':
+
+        form = ProductForm(
+            request.POST,
+            instance=product
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('product_list')
+
+    else:
+
+        form = ProductForm(
+            instance=product
+        )
+
+    return render(
+        request,
+        'products/edit_product.html',
+        {'form': form}
+    )
+
+
+def delete_product(request, id):
+
+    product = get_object_or_404(
+        Product,
+        id=id
+    )
+
+    if request.method == 'POST':
+
+        product.delete()
+
+        return redirect('product_list')
+
+    return render(
+        request,
+        'products/delete_product.html',
+        {'product': product}
+    )

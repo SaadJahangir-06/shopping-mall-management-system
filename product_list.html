@@ -1,0 +1,60 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+
+<h2>All Products</h2>
+
+<form method="GET">
+
+<input
+type="text"
+name="q"
+placeholder="Search Product"
+class="form-control mb-3">
+
+</form>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Name</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Category</th>
+<th>Action</th>
+
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product.name }}</td>
+<td>{{ product.price }}</td>
+<td>{{ product.quantity }}</td>
+<td>{{ product.category }}</td>
+
+<td>
+
+<a
+href="/edit/{{product.id}}/"
+class="btn btn-primary">
+Edit
+</a>
+
+<a
+href="/delete/{{product.id}}/"
+class="btn btn-danger">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
